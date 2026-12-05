@@ -10,7 +10,9 @@ async function fb() {
   const app = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
   fs = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
   const a = app.initializeApp(CFG.firebase, "wishes");
-  db = fs.getFirestore(a);
+  // This project's database is a named one (not "(default)")
+  const DB_ID = CFG.databaseId || "ai-studio-missayoya-a965264c-05aa-42db-8bc3-acf9ab540f4e";
+  db = fs.initializeFirestore(a, { experimentalAutoDetectLongPolling: true }, DB_ID);
 }
 
 const LS = "wishes_demo_" + CFG.collection;
@@ -26,7 +28,9 @@ export async function addWish(w) {
     return;
   }
   await fb();
-  await fs.addDoc(fs.collection(db, CFG.collection), { ...w, createdAt: fs.serverTimestamp() });
+  const write = fs.addDoc(fs.collection(db, CFG.collection), { ...w, createdAt: fs.serverTimestamp() });
+  const limit = new Promise((_, rej) => setTimeout(() => rej(new Error("timeout: could not reach the database")), 20000));
+  await Promise.race([write, limit]);
 }
 
 export async function watchWishes(cb, onErr) {
