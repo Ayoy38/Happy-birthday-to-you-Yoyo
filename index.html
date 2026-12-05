@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A Letter for Miss Yoyo</title>
+<meta name="theme-color" content="#fbe0cb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Caveat:wght@500;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/paper.jpg">
+<script src="config.js"></script>
+<script>
+  (function(){ var f = window.WISHES_CONFIG.letterFont || "Great Vibes", l = document.createElement("link"); l.rel = "stylesheet";
+    l.href = "https://fonts.googleapis.com/css2?family=" + f.replace(/ /g,"+") + "&display=swap"; document.head.appendChild(l);
+    document.documentElement.style.setProperty("--script", '"' + f + '","Aref Ruqaa",cursive'); })();
+</script>
+<style>
+:root{
+  --ink:#5a3a2e; --ink-soft:#9a7464; --red:#b8343f; --rose:#e88a98; --paper:#fffaf3; --line:#f0dccd;
+  --wax:#c0414f; --bg:#fbe0cb;
+  --round:'Baloo Bhaijaan 2',system-ui,sans-serif; --hand:'Caveat','Baloo Bhaijaan 2',cursive; --script:'Great Vibes','Aref Ruqaa',cursive;
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--round);color:var(--ink);background:var(--bg);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+.stage{position:relative;max-width:520px;min-height:100vh;margin:0 auto;
+  background:#fde3cc url(img/paper.jpg) top center/100% auto no-repeat;
+  padding:calc(min(100vw,520px)*.34) 16px 120px}
+@media (min-width:521px){ body{background:linear-gradient(90deg,#f3cdb8,#fbe0cb 30%,#fbe0cb 70%,#f3cdb8)} .stage{box-shadow:0 0 60px rgba(150,80,60,.18)} }
+.stage::before{content:"";position:absolute;left:0;right:0;top:calc(min(100vw,520px)*1.777*.84);height:calc(min(100vw,520px)*1.777*.16 + 2px);background:linear-gradient(rgba(253,227,204,0),#fde3cc 75%);pointer-events:none}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lead{text-align:center;font-family:var(--script);font-size:clamp(20px,5.4vw,25px);line-height:1.3;margin:0 8px 6px}
+.ribbon{display:block;margin:0 auto 22px;width:170px;height:20px}
+
+.letter{position:relative;background:var(--paper);border-radius:4px 4px 16px 16px;padding:34px 20px 24px 44px;
+  box-shadow:0 1px 0 #f3e1d1,0 20px 40px -14px rgba(140,70,60,.4);transform:rotate(-.5deg)}
+.letter::before{content:"";position:absolute;left:31px;top:0;bottom:0;width:2px;background:var(--rose);opacity:.45}
+.tape{position:absolute;top:-13px;left:50%;width:118px;height:28px;transform:translateX(-50%) rotate(-3deg);
+  background:repeating-linear-gradient(45deg,rgba(240,170,185,.7) 0 8px,rgba(250,205,212,.7) 8px 16px);border-radius:2px}
+.flower{position:absolute;top:10px;right:12px;font-size:30px;transform:rotate(12deg)}
+.dear{font-family:var(--script);font-size:40px;font-weight:400;color:var(--red);margin-bottom:4px;padding-right:40px}
+textarea{width:100%;border:0;outline:none;resize:none;margin-top:8px;min-height:216px;
+  font:600 26px/36px var(--hand);color:var(--ink);padding:2px 0;
+  background:repeating-linear-gradient(transparent 0 35px,var(--line) 35px 36px);background-attachment:local}
+textarea::placeholder,.field input::placeholder{color:#d2b6a8}
+.count{text-align:end;font-size:13px;color:var(--ink-soft)}
+.row{display:flex;gap:12px;margin-top:4px}
+.field{display:flex;align-items:baseline;gap:8px;border-bottom:2px dashed var(--line);padding:8px 0 4px;min-width:0}
+.field:first-child{flex:2}.field:last-child{flex:1}
+.field label{font-weight:700;font-size:15px;color:var(--ink-soft);white-space:nowrap}
+.field input{flex:1;min-width:0;width:100%;border:0;background:transparent;font:700 26px/1.2 var(--hand);color:var(--ink);outline:none}
+
+.photo-wrap{display:flex;justify-content:center;margin:20px 0 4px}
+.polaroid{position:relative;width:186px;background:#fff;padding:10px 10px 34px;transform:rotate(2.5deg);box-shadow:0 10px 24px -8px rgba(120,60,50,.35);cursor:pointer}
+.polaroid .shot{aspect-ratio:1;border:2px dashed #efd2cb;border-radius:4px;display:grid;place-items:center;text-align:center;
+  color:var(--ink-soft);font-size:15px;line-height:1.3;background:#fff6f2;overflow:hidden}
+.polaroid .shot b{display:block;font-size:32px;margin-bottom:2px}
+.polaroid img{width:100%;height:100%;object-fit:cover;display:block}
+.polaroid.has .shot{border:0}
+.polaroid .cap{position:absolute;bottom:5px;left:0;right:0;text-align:center;font-family:var(--hand);font-size:21px;color:var(--ink-soft)}
+.rm{position:absolute;top:-10px;right:-10px;width:30px;height:30px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:18px;display:none;cursor:pointer}
+.polaroid.has .rm{display:block}
+
+h3{font-size:16px;margin:20px 0 10px;color:var(--ink-soft);font-weight:700}
+.choices{display:flex;gap:10px;flex-wrap:wrap}
+.envs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.envs button{border:0;background:none;padding:4px;border-radius:10px;cursor:pointer;transition:transform .15s}
+.envs img{width:100%;display:block}
+.envs button[aria-pressed=true]{background:#fff;box-shadow:0 0 0 3px var(--rose);transform:scale(1.04)}
+.env-btn{width:48px;height:34px;border:0;padding:0;cursor:pointer;border-radius:4px;position:relative;background:var(--c);box-shadow:0 2px 4px rgba(120,60,50,.15);transition:transform .15s}
+.env-btn::before{content:"";position:absolute;inset:0;border-radius:4px;background:color-mix(in srgb,var(--c) 82%,#7a3a30);clip-path:polygon(0 0,100% 0,50% 60%)}
+.env-btn[aria-pressed=true]{transform:translateY(-4px) rotate(-4deg);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--rose)}
+.seal-btn{width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;font-size:20px;
+  background:radial-gradient(circle at 35% 30%,#e0606c,var(--wax) 60%,#8f2734);box-shadow:inset 0 0 0 3px rgba(0,0,0,.12),0 2px 4px rgba(0,0,0,.15);transition:transform .15s}
+.seal-btn[aria-pressed=true]{transform:scale(1.15);box-shadow:inset 0 0 0 3px rgba(0,0,0,.12),0 0 0 3px #fff,0 0 0 5px var(--wax)}
+
+.send{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:28px;border:0;cursor:pointer;
+  font:800 21px var(--round);color:#fff;padding:15px;border-radius:999px;
+  background:linear-gradient(90deg,#c9485a,#e98a7e);box-shadow:0 5px 0 #a3313f,0 14px 24px -8px rgba(163,49,63,.55);transition:transform .1s,box-shadow .1s}
+.send:active{transform:translateY(4px);box-shadow:0 1px 0 #a3313f}
+.send:disabled{opacity:.7}
+.err{color:var(--red);font-weight:700;text-align:center;margin-top:12px;min-height:1.2em}
+.demo{margin-top:16px;text-align:center;font-size:13px;color:var(--ink-soft);background:rgba(255,255,255,.55);padding:8px 12px;border-radius:12px}
+
+.fly{position:fixed;inset:0;z-index:20;display:none;place-items:center;overflow:hidden;background:#fbe0cb url(img/paper.jpg) center top/cover}
+.fly::before{content:"";position:absolute;inset:0;background:rgba(251,224,203,.55)}
+.fly.on{display:grid}
+.big-env{position:absolute;left:50%;top:50%;width:240px;margin:-80px 0 0 -120px;opacity:0;transform:scale(.4);filter:drop-shadow(0 16px 24px rgba(120,60,50,.35))}
+.big-env .back{position:absolute;inset:0;border-radius:8px;background:color-mix(in srgb,var(--c) 90%,#7a3a30);box-shadow:0 20px 40px -12px rgba(120,60,50,.45)}
+.big-env .paper{position:absolute;left:14px;right:14px;top:10px;height:120px;background:#fffaf3;border-radius:4px;
+  background-image:repeating-linear-gradient(transparent 0 15px,#f0dccd 15px 16px);transition:transform .7s}
+.big-env .front{position:absolute;inset:0;border-radius:8px;background:var(--c);clip-path:polygon(0 30%,50% 70%,100% 30%,100% 100%,0 100%)}
+.big-env .flap{position:absolute;left:0;right:0;top:0;height:62%;transform-origin:top;transform:rotateX(180deg);
+  background:color-mix(in srgb,var(--c) 82%,#7a3a30);clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .6s;z-index:2}
+.big-env .seal{position:absolute;left:50%;top:62%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;z-index:3;
+  background:radial-gradient(circle at 35% 30%,#e0606c,var(--wax) 60%,#8f2734);display:grid;place-items:center;font-size:22px;
+  transform:scale(0);transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.fly.s1 .big-env{animation:pop .5s cubic-bezier(.2,1.4,.4,1) forwards}
+.fly.s1 .big-env .paper{transform:translateY(-70px)}
+.fly.s2 .big-env .paper{transform:translateY(0)}
+.fly.s3 .big-env .flap{transform:rotateX(0)}
+.fly.s4 .big-env .seal{transform:scale(1)}
+.fly.s5 .big-env{animation:away 2s cubic-bezier(.5,0,.7,1) forwards}
+@keyframes pop{to{opacity:1;transform:scale(1)}}
+@keyframes away{0%{opacity:1;transform:scale(1)}25%{transform:translate(-10px,10px) rotate(-6deg) scale(1)}100%{opacity:0;transform:translate(60vw,-80vh) rotate(25deg) scale(.3)}}
+.petal{position:absolute;width:14px;height:10px;border-radius:70% 0 70% 0;opacity:.85;animation:petal linear forwards}
+@keyframes petal{to{transform:translate(var(--x),110vh) rotate(540deg)}}
+.thanks{position:relative;text-align:center;padding:0 24px;opacity:0;transform:translateY(20px);transition:1s}
+.fly.done .thanks{opacity:1;transform:none}
+.thanks h2{font-family:var(--script);font-size:50px;color:var(--red);line-height:1.05;margin-bottom:10px}
+.thanks p{font-size:18px;line-height:1.5;max-width:330px;margin:0 auto}
+.thanks button{margin-top:26px;border:2px solid var(--rose);background:#fff;color:var(--red);font:700 17px var(--round);padding:11px 26px;border-radius:99px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="stage">
+  <h1 id="h1">Happy Birthday Miss Yoyo</h1>
+  <p class="lead" id="lead">Write her a little letter, sent with lots of love.</p>
+  <svg class="ribbon" viewBox="0 0 170 20" aria-hidden="true"><path d="M2 10 H66 M104 10 H168" stroke="#c88b7a" stroke-width="1.2"/><path d="M85 10 C75 0 66 4 70 10 C66 16 75 20 85 10 C95 0 104 4 100 10 C104 16 95 20 85 10 M85 10 L78 19 M85 10 L92 19" fill="none" stroke="#e88a98" stroke-width="1.6"/></svg>
+
+  <form class="letter" id="form" autocomplete="off">
+    <div class="tape"></div>
+    <div class="flower">🌸</div>
+    <div class="dear" id="dear">Dear Miss Yoyo,</div>
+    <textarea id="msg" maxlength="600" dir="auto" placeholder="Write your birthday message here…"></textarea>
+    <div class="count"><span id="cnt">0</span>/600</div>
+    <div class="row">
+      <div class="field"><label for="name">From</label><input id="name" maxlength="40" dir="auto" placeholder="your name"></div>
+      <div class="field"><label for="cls">Class</label><input id="cls" maxlength="10" placeholder="4A"></div>
+    </div>
+    <div class="photo-wrap">
+      <div class="polaroid" id="pol" role="button" tabindex="0" aria-label="Add a photo">
+        <div class="shot" id="shot"></div>
+        <div class="cap">a photo for her</div>
+        <button type="button" class="rm" id="rm" aria-label="Remove photo">×</button>
+      </div>
+      <input type="file" id="file" accept="image/*" hidden>
+    </div>
+    <h3>Choose your envelope 💌</h3>
+    <div class="envs" id="envs"></div>
+    <button class="send" id="send" type="submit"><span id="sendTxt">Send my letter</span> 💌</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+  <p class="demo" id="demo" hidden>Preview mode: letters are saved on this device only until Firebase is connected in config.js.</p>
+</div>
+
+<div class="fly" id="fly">
+  <img class="big-env" id="bigEnv" alt="">
+  <div class="thanks">
+    <h2>Sent with love!</h2>
+    <p id="thx">Your letter is on its way to Miss Yoyo. She's going to love it!</p>
+    <button id="again" type="button">Write another letter</button>
+  </div>
+</div>
+
+<script type="module">
+import { addWish, DEMO } from "./store.js";
+const N = window.WISHES_CONFIG.friendName, $ = id => document.getElementById(id);
+document.title = `A Letter for ${N}`; $("h1").textContent = `Happy Birthday ${N}`;
+$("dear").textContent = `Dear ${N},`; $("lead").textContent = `Write ${N} a little letter, sent with lots of love.`;
+$("thx").textContent = `Your letter is on its way to ${N}. She's going to love it!`;
+if (DEMO) $("demo").hidden = false;
+
+const ENVS = Array.from({length:12},(_,i)=>"env"+String(i+1).padStart(2,"0"));
+let env = ENVS[0], photo = null;
+function picker(el, items, cls, render, onPick){
+  items.forEach((v,i)=>{ const b=document.createElement("button"); b.type="button"; b.className=cls; render(b,v);
+    b.setAttribute("aria-pressed", i===0);
+    b.onclick=()=>{ el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",false)); b.setAttribute("aria-pressed",true); onPick(v); };
+    el.appendChild(b); });
+}
+picker($("envs"), ENVS, "", (b,e)=>{ const i=new Image(); i.src=`img/${e}.webp`; i.alt="envelope "+e.slice(3); b.append(i); }, e=>env=e);
+$("msg").addEventListener("input", e=>$("cnt").textContent=e.target.value.length);
+
+const EMPTY = '<div><b>📷</b>Add a photo<br><small>(optional)</small></div>';
+$("shot").innerHTML = EMPTY;
+$("pol").onclick = e => { if (e.target.id!=="rm") $("file").click(); };
+$("pol").onkeydown = e => { if (e.key==="Enter"||e.key===" ") { e.preventDefault(); $("file").click(); } };
+$("rm").onclick = e => { e.stopPropagation(); photo=null; $("pol").classList.remove("has"); $("shot").innerHTML=EMPTY; $("file").value=""; };
+$("file").onchange = async () => {
+  const f=$("file").files[0]; if (!f) return; $("shot").innerHTML="<div>Loading…</div>";
+  try { photo = await compress(f); const img=new Image(); img.src=photo; img.alt=""; $("shot").replaceChildren(img); $("pol").classList.add("has"); }
+  catch { photo=null; $("shot").innerHTML='<div><b>😕</b>Try another photo</div>'; }
+};
+function compress(file){
+  return new Promise((res,rej)=>{ const url=URL.createObjectURL(file), img=new Image();
+    img.onload=()=>{ let max=900,q=.75,out; const c=document.createElement("canvas"),x=c.getContext("2d");
+      do { const s=Math.min(1,max/Math.max(img.width,img.height)); c.width=Math.round(img.width*s); c.height=Math.round(img.height*s);
+        x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height);
+        out=c.toDataURL("image/jpeg",q); max-=150; q-=.07; } while(out.length>600000 && max>300);
+      URL.revokeObjectURL(url); res(out); };
+    img.onerror=rej; img.src=url; });
+}
+
+$("form").onsubmit = async e => {
+  e.preventDefault(); $("err").textContent="";
+  const name=$("name").value.trim(), message=$("msg").value.trim(), cls=$("cls").value.trim();
+  if (!message) return $("err").textContent="Don't forget to write your message 💌";
+  if (!name) return $("err").textContent="Please write your name so she knows it's from you 😊";
+  $("send").disabled=true; $("sendTxt").textContent="Sending…";
+  const w={name,cls,message,env}; if (photo) w.photo=photo;
+  try { await addWish(w); launch(); }
+  catch(er){ console.error(er); $("err").textContent="Oops, it didn't send. Check your internet and try again."; }
+  $("send").disabled=false; $("sendTxt").textContent="Send my letter";
+};
+function launch(){
+  const f=$("fly"); $("bigEnv").src=`img/${env}.webp`;
+  f.className="fly on"; void f.offsetWidth;
+  [["s1",50],["s5",1500],["done",3000]].forEach(([c,t])=>setTimeout(()=>f.classList.add(c),t));
+  setTimeout(petals,1400);
+}
+function petals(){ const f=$("fly");
+  for(let i=0;i<26;i++){ const p=document.createElement("i"); p.className="petal";
+    p.style.cssText=`left:${Math.random()*100}%;top:-20px;--x:${(Math.random()-.5)*160}px;animation-duration:${3+Math.random()*3}s;animation-delay:${Math.random()*1.5}s;background:${["#f4aebb","#f9cfd6","#e7c4ef","#fbd9c4"][i%4]}`;
+    f.appendChild(p); setTimeout(()=>p.remove(),7000); } }
+$("again").onclick = () => { $("form").reset(); $("cnt").textContent="0"; $("rm").click(); $("fly").className="fly"; scrollTo({top:0,behavior:"smooth"}); };
+</script>
+</body>
+</html>

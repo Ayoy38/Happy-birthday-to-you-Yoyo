@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Choose the Letter Font</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Parisienne&family=Alex+Brush&family=Dancing+Script:wght@500&family=Pinyon+Script&family=Aref+Ruqaa&family=Cormorant+Garamond:wght@600&display=swap">
+<style>
+body{margin:0;background:#fbe3cf;font-family:'Cormorant Garamond',Georgia,serif;color:#8e2a35;padding:20px 16px 40px}
+h1{text-align:center;font-size:26px;margin:0 0 4px}
+p.n{text-align:center;margin:0 0 20px;color:#9a7464}
+.card{max-width:520px;margin:0 auto 18px;background:#fff8ef;border-radius:6px;padding:18px 20px;box-shadow:0 10px 24px -12px rgba(120,60,50,.35)}
+.card b{display:block;font-family:system-ui,sans-serif;font-size:13px;color:#9a7464;letter-spacing:.5px;margin-bottom:6px}
+.card div{font-size:30px;line-height:1.35}
+.card small{display:block;font-size:26px;margin-top:4px;direction:rtl}
+</style>
+</head>
+<body>
+<h1>Which font looks like your design?</h1>
+<p class="n">Write its name in config.js → letterFont</p>
+<script>
+const fonts=["Great Vibes","Parisienne","Alex Brush","Dancing Script","Pinyon Script"];
+for(const f of fonts){ const c=document.createElement("div"); c.className="card";
+  const b=document.createElement("b"); b.textContent=f;
+  const d=document.createElement("div"); d.style.fontFamily=`"${f}","Aref Ruqaa",cursive`;
+  d.textContent="Dear Miss Yoyo, Thank you for making every school day a little brighter. Happy Birthday! With love, your little star";
+  const s=document.createElement("small"); s.style.fontFamily=`"${f}","Aref Ruqaa",cursive`; s.textContent="كل سنة وحضرتك طيبة يا ميس ❤️";
+  c.append(b,d,s); document.body.append(c); }
+</script>
+</body>
+</html>
