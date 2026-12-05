@@ -131,6 +131,9 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 .toast{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);z-index:10;background:rgba(90,40,40,.85);color:#fff;font:600 3.6cqw system-ui,sans-serif;
   padding:2cqw 4cqw;border-radius:99px;white-space:nowrap;display:none}
 .demo{position:absolute;left:50%;top:.6%;transform:translateX(-50%);z-index:9;font:600 2.6cqw system-ui,sans-serif;color:#fff;background:rgba(90,58,46,.55);padding:.8cqw 2.4cqw;border-radius:99px;white-space:nowrap}
+img,#s-intro{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+#s-intro .bg{pointer-events:none}
+#s-intro{touch-action:manipulation}
 </style>
 </head>
 <body>
@@ -199,14 +202,15 @@ function show(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.t
 
 /* ---------- 1. window + music ---------- */
 const audio=$("audio");
-$("s-intro").addEventListener("click", e => {
+const openWindow = e => {
   const s=$("s-intro"); if (s.classList.contains("opened")) return;
   s.classList.add("opened");
   audio.volume=.8; audio.play().catch(()=>{});
   $("music").classList.add("show");
   petals(40);
   setTimeout(()=>$("getGift").classList.add("show"), 3200);
-});
+};
+["pointerdown","click"].forEach(t=>$("s-intro").addEventListener(t,openWindow));
 $("getGift").onclick = e => { e.stopPropagation(); renderGifts(); show("s-gifts"); };
 $("music").onclick = () => { if (audio.paused){ audio.play().catch(()=>{}); $("music").classList.remove("off"); } else { audio.pause(); $("music").classList.add("off"); } };
 
